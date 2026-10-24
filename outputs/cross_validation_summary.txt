@@ -1,0 +1,25 @@
+STRATIFIED GROUPED FIVE-FOLD CROSS-VALIDATION
+
+Images: 1800
+Outer folds: 5
+Inner validation: 1/10 of each outer training partition
+Duplicate handling: exact pixel duplicates grouped
+BatchNormalization momentum: 0.9
+
+PER-FOLD RESULTS
+Fold 1: accuracy=0.9972, balanced_accuracy=0.9972, macro_f1=0.9972, best_epoch=27
+Fold 2: accuracy=0.9889, balanced_accuracy=0.9889, macro_f1=0.9889, best_epoch=29
+Fold 3: accuracy=0.9889, balanced_accuracy=0.9889, macro_f1=0.9889, best_epoch=29
+Fold 4: accuracy=1.0000, balanced_accuracy=1.0000, macro_f1=1.0000, best_epoch=30
+Fold 5: accuracy=0.9778, balanced_accuracy=0.9778, macro_f1=0.9778, best_epoch=27
+
+MEAN ± SAMPLE STANDARD DEVIATION
+accuracy: 0.9906 ± 0.0087
+balanced_accuracy: 0.9906 ± 0.0087
+macro_f1: 0.9906 ± 0.0087
+
+Methodological note:
+This cross-validation uses all 1800 images, including images
+from the original train, validation, and test folders.
+Fold scores are cross-validated estimates, not an independent
+external test. Exact duplicates are kept within one fold.

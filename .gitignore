@@ -1,0 +1,21 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+
+# Dataset: keep locally, do not upload by default
+data/
+
+# Temporary files
+*.log
+.ipynb_checkpoints/

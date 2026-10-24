@@ -1,0 +1,33 @@
+METAL SURFACE DEFECT CLASSIFICATION
+FINAL TEST-SET EVALUATION
+
+Checkpoint: /home/devv/metal-defect-detection/models/metal_defect_cnn_bn09.keras
+Test images: 72
+Unique images: 71
+Accuracy: 0.972222
+Balanced accuracy: 0.972222
+Macro F1-score: 0.972174
+Mean confidence: 0.970110
+Unique-image accuracy: 0.971831
+
+Classification report:
+              precision    recall  f1-score   support
+
+     Crazing     0.9231    1.0000    0.9600        12
+   Inclusion     0.9231    1.0000    0.9600        12
+     Patches     1.0000    0.9167    0.9565        12
+      Pitted     1.0000    0.9167    0.9565        12
+      Rolled     1.0000    1.0000    1.0000        12
+   Scratches     1.0000    1.0000    1.0000        12
+
+    accuracy                         0.9722        72
+   macro avg     0.9744    0.9722    0.9722        72
+weighted avg     0.9744    0.9722    0.9722        72
+
+Confusion matrix:
+[[12  0  0  0  0  0]
+ [ 0 12  0  0  0  0]
+ [ 1  0 11  0  0  0]
+ [ 0  1  0 11  0  0]
+ [ 0  0  0  0 12  0]
+ [ 0  0  0  0  0 12]]
