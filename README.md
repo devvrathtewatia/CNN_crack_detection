@@ -78,16 +78,32 @@ Folder names and class names should match exactly.
 
 The project uses a custom CNN built with TensorFlow/Keras. The saved
 model used for the reported final test evaluation has **305,446
-parameters**. The model includes Batch Normalization and Dropout. Batch
-Normalization statistics were calibrated using the training images after
-the initial model showed a large gap between training-mode and
-inference-mode predictions.
-
-The calibrated model used for the final test evaluation is:
+parameters**. The model includes Batch Normalization and Dropout. The
+reported test model is a fresh retrain using BatchNormalization momentum
+0.90:
 
 ``` text
 models/metal_defect_cnn_bn09.keras
 ```
+
+`models/metal_defect_cnn_bn_calibrated.keras` is a different artifact:
+the original baseline with its BN moving statistics recalculated using
+training images. It reached only **26/72** on validation.
+
+### BatchNorm train/inference gap
+
+The baseline's inference failure is strongly associated with stale
+BatchNormalization moving statistics. A fresh momentum 0.99 run stayed
+at chance-level inference accuracy through epoch 8; with `train.py`'s
+patience of 6, simulated early stopping selects epoch 1. At momentum
+0.90, validation accuracy rose above 90% by epoch 2. The baseline's
+`block1_bn1` stored variance is about 0.593, consistent with the initial
+unit variance contribution remaining after 52 updates at momentum 0.99.
+See `outputs/bn_probe/momentum_history.csv`,
+`outputs/bn_probe/momentum_curves.png`, and
+`outputs/bn_probe/bn_validation_stats.csv`. This evidence uses one seed;
+the original baseline training script is unavailable, and early stopping
+was simulated from recorded losses rather than rerun on that checkpoint.
 
 Model files may be too large to include in a source repository. If the
 model is not present after cloning, train or obtain the model file

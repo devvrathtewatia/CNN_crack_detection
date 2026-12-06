@@ -26,7 +26,8 @@ BATCH_SIZE = 32
 EPOCHS = 30
 SEED = 42
 
-# Controlled experiment: change BN momentum only.
+# 0.90 lets moving statistics adapt within each epoch; validation-loss
+# early stopping at higher momentum was misled by stale BN statistics.
 BN_MOMENTUM = 0.90
 
 EXPECTED_CLASSES = [
@@ -101,13 +102,13 @@ def prepare_dataset(dataset):
 # 4. BASELINE CNN
 # ============================================================
 
-def build_model(num_classes):
+def build_model(num_classes, image_size=IMAGE_SIZE, bn_momentum=BN_MOMENTUM):
     """Build the baseline CNN with faster BN-statistic adaptation."""
 
     layers = tf.keras.layers
 
     inputs = tf.keras.Input(
-        shape=(*IMAGE_SIZE, 1),
+        shape=(*image_size, 1),
         name="grayscale_image",
     )
 
@@ -136,7 +137,7 @@ def build_model(num_classes):
         )(x)
 
         x = layers.BatchNormalization(
-            momentum=BN_MOMENTUM,
+            momentum=bn_momentum,
             name=f"block{block_index}_bn1",
         )(x)
 
@@ -154,7 +155,7 @@ def build_model(num_classes):
         )(x)
 
         x = layers.BatchNormalization(
-            momentum=BN_MOMENTUM,
+            momentum=bn_momentum,
             name=f"block{block_index}_bn2",
         )(x)
 
@@ -185,7 +186,7 @@ def build_model(num_classes):
     )(x)
 
     x = layers.BatchNormalization(
-        momentum=BN_MOMENTUM,
+        momentum=bn_momentum,
         name="dense_bn",
     )(x)
 
