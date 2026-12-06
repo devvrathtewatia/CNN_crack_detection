@@ -1,0 +1,17 @@
+checkpoint,split,condition,images,accuracy
+baseline,valid,A_inference,72,0.16666666666666666
+baseline,valid,B_batch_BN_dropout_off,72,0.8611111111111112
+baseline,valid,C_inference_BN_dropout_on,72,0.1388888888888889
+baseline,valid,D_full_training_mode,72,0.8888888888888888
+baseline,test,A_inference,72,0.16666666666666666
+baseline,test,B_batch_BN_dropout_off,72,0.7361111111111112
+baseline,test,C_inference_BN_dropout_on,72,0.1388888888888889
+baseline,test,D_full_training_mode,72,0.7361111111111112
+bn09,valid,A_inference,72,1.0
+bn09,valid,B_batch_BN_dropout_off,72,1.0
+bn09,valid,C_inference_BN_dropout_on,72,1.0
+bn09,valid,D_full_training_mode,72,1.0
+bn09,test,A_inference,72,0.9722222222222222
+bn09,test,B_batch_BN_dropout_off,72,1.0
+bn09,test,C_inference_BN_dropout_on,72,1.0
+bn09,test,D_full_training_mode,72,1.0
